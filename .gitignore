@@ -1,2 +1,23 @@
-venv
-model.pkl
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+env/
+venv/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data and model artifacts
+*.xlsx
+*.pkl
+output.xlsx
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
