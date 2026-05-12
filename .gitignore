@@ -21,3 +21,7 @@ output.xlsx
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Folders
+OtherPeoplesWork/*
+docs/

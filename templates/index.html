@@ -1,0 +1,316 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <title>Crop Yield Prediction</title>
+
+    <!-- Bootstrap CSS CDN -->
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.0/css/bootstrap.min.css"
+      integrity="sha384-9gVQ4dYFwwWSjIDZnLEWnxCjeSWFphJiwGPXr1jddIhOegiu1FwO5qRGvFXOdJZ4"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="/static/style.css" />
+
+    <!-- Font Awesome JS -->
+    <script
+      src="https://kit.fontawesome.com/728d1d3dec.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+    <!-- Popper.JS -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js"
+      integrity="sha384-cs/chFZiN24E4KMATLdqdvsezGxaGsi4hLGOzlXwp5UZB1LY//20VyM2taTB4QvJ"
+      crossorigin="anonymous"
+    ></script>
+    <!-- Bootstrap JS -->
+    <script
+      src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.0/js/bootstrap.min.js"
+      integrity="sha384-uefMccjFJAIv6A+rW+L4AHf99KvxDjWSu1z9VI8SKNVmz4sk7buKt/6v9KI65qnm"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body>
+    <div class="svgs">
+      <img src="/static/imgs/bg_svg.svg" />
+    </div>
+    <div class="page" id="part1">
+      <div class="info">
+        <div class="heading">
+          <div class="title text-primary">Crop Yield Prediction</div>
+          <div class="title-support">using Machine Learning</div>
+        </div>
+        <div class="dev">
+          <div class="text-primary">
+            <i class="far fa-file-code"></i>&nbsp;Developed by:
+          </div>
+          <ul>
+            <li>Sambhav Jain</li>
+            <li>Ishaan Pandey</li>
+            <li>Gorakhnath Jaiswal</li>
+          </ul>
+        </div>
+        <div class="btn-grp">
+          <a href="#part3" class="try"> Try it! </a>
+        </div>
+      </div>
+      <div class="imgContainer">
+        <!-- <img src="imgs/farm1.jpg" alt=""> -->
+        <img src="/static/imgs/flowers.svg" alt="" />
+      </div>
+      <div class="scrollIndicator"></div>
+    </div>
+    <div class="page" id="part2">
+      <div class="card myCard">
+        <div class="myCard-img">
+          <img src="/static/imgs/input.svg" alt="" />
+        </div>
+        <div class="myCard-title text-blue">Enter details</div>
+        <div class="myCard-body">
+          Provide information for the crop like its type, the area of the farm,
+          the State where you want to grow it, weather information about area
+          like rainfall and how much fertilizers and pesticide you're going to
+          put in your crop to be grown
+        </div>
+      </div>
+      <div class="card myCard">
+        <div class="myCard-img">
+          <img src="/static/imgs/farmer-svgrepo-com.svg" alt="" />
+        </div>
+        <div class="myCard-title text-green">Live Yield Prediction Fetch</div>
+        <div class="myCard-body">
+          Based on parametric information that you provide, Our model is going
+          to calculate yield for your crop.
+        </div>
+      </div>
+      <div class="card myCard">
+        <div class="myCard-img">
+          <img src="/static/imgs/model.svg" alt="" />
+        </div>
+        <div class="myCard-title text-orange">Prediction</div>
+        <div class="myCard-body">
+          A Hybrid ML model, trained on past 20 years of data, is used to
+          predict the approximate crop yield
+        </div>
+      </div>
+      <div class="scrollIndicator"></div>
+    </div>
+    <div class="container p-5 page" id="part3">
+      <div class="imgContainer">
+        <img src="/static/imgs/plant.svg" alt="" />
+      </div>
+      <div class="card shadow-lg col-6 p-0 mx-auto">
+        <div class="card-header text-primary text-center">
+          <h3><u>Crop Yield Predictor</u></h3>
+        </div>
+        <div class="card-body">
+          <div class="form-group">
+            <label for="Crop">Crop:</label>
+            <select class="form-control" name="Crop" id="crop">
+              <option value="" selected disabled>-- Select Crop --</option>
+              {% for crop in crop_options %}
+              <option value="{{ crop }}">{{ crop }}</option>
+              {% endfor %}
+            </select>
+            <!-- <br><br> -->
+          </div>
+
+          <div class="form-group">
+            <label for="Crop_Year">Crop Year:</label>
+            <input
+              class="form-control"
+              name="Crop_Year"
+              type="number"
+              id="year"
+              required
+              min="2000"
+              max="3000"
+              step="1"
+            />
+            <!-- <br><br> -->
+          </div>
+
+          <div class="form-group">
+            <label for="Season">Season:</label>
+            <select class="form-control" name="Season" id="season">
+              <option value="" selected disabled>-- Select Season --</option>
+              {% for season in season_options %}
+              <option value="{{ season }}">{{ season }}</option>
+              {% endfor %}
+            </select>
+            <!-- <br><br> -->
+          </div>
+
+          <div class="form-group">
+            <label for="State">State:</label>
+            <select class="form-control" name="State" id="state">
+              <option value="" selected disabled>-- Select State --</option>
+              {% for state in state_options %}
+              <option value="{{ state }}">{{ state }}</option>
+              {% endfor %}
+            </select>
+            <!-- <br><br> -->
+          </div>
+
+          <div class="form-group">
+            <label for="Area(in Ha)">Area (in Ha):</label>
+            <input
+              type="number"
+              name="Area(in Ha)"
+              min="100"
+              max="10000000"
+              class="form-control"
+              id="area"
+              placeholder="Enter area"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="Annual Rainfall (in mm)"
+              >Annual Rainfall (in mm):</label
+            >
+            <input
+              type="number"
+              class="form-control"
+              name="Annual_Rainfall(in mm)"
+              id="rainfall"
+              placeholder="Enter Annual Rainfall value in your area"
+              required
+            />
+            <!-- <br><br> -->
+          </div>
+          <div class="form-group">
+            <label for="Fertilizer (in Kg)">Fertilizer (in Kg):</label>
+            <input
+              type="number"
+              class="form-control"
+              name="Fertilizer (in Kg)"
+              id="fertilizer"
+              placeholder="Enter Fertilizer input value"
+              required
+            />
+            <!-- <br><br> -->
+          </div>
+          <div class="form-group">
+            <label for="Pesticide (in Kg)">Pesticide (in Kg):</label>
+            <input
+              type="number"
+              class="form-control"
+              name="Pesticide (in Kg)"
+              id="pesticide"
+              placeholder="Enter Pesticide input value"
+              required
+            />
+            <!-- <br><br> -->
+          </div>
+
+          <!-- <div class="flip-container">
+                    <button class="btn btn-primary mx-auto" id="submit">Predict</button>
+                    <button id="prediction-container" class="prediction-box" style="display: none;"></button>
+                </div> -->
+
+          <!-- <div class="flip-container">
+                    <button class="btn btn-primary mx-auto" id="submit">Predict</button>
+                    <div id="prediction-container" class="prediction-box">
+                        
+                    </div>
+                </div> -->
+
+          <div class="row justify-content-center">
+            <div class="flip-container">
+              <div class="flipper">
+                <!-- Front Side (Predict Button) -->
+                <div class="front">
+                  <button class="btn btn-primary" id="submit">Predict</button>
+                </div>
+                <!-- Back Side (Prediction Result) -->
+                <div class="back">
+                  <h5 class="text-center" id="prediction-text"></h5>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="text-center">
+            <a
+              href="#"
+              id="go-back"
+              class="text-primary"
+              style="text-decoration: underline; cursor: pointer; display: none"
+              >Go Back</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const currentYear = new Date().getFullYear();
+      document.getElementById('year').value = currentYear;
+      $(document).ready(function () {
+        $('#submit').click(function (event) {
+          event.preventDefault(); // Prevent default form submission
+
+          // Gather form data
+          var formData = {
+            crop: $('#crop').val(),
+            year: $('#year').val(),
+            season: $('#season').val(),
+            state: $('#state').val(),
+            area: $('#area').val(),
+            annual_rainfall: $('#rainfall').val(),
+            fertilizer: $('#fertilizer').val(),
+            pesticide: $('#pesticide').val(),
+          };
+          console.log('Form Data:', formData);
+
+          let flipContainer = $('.flip-container');
+
+          flipContainer.addClass('flipped');
+
+          $.ajax({
+            type: 'POST',
+            url: '/predict',
+            contentType: 'application/json',
+            data: JSON.stringify(formData),
+            success: function (response) {
+              setTimeout(function () {
+                $('#prediction-text').html(
+                  "<h5 class='text-center'>Predicted Yield:<br> " +
+                    response.yield +
+                    ' Kg/Ha</h5>',
+                );
+              }, 300); // Delay ensures smooth transition
+              $('#go-back').fadeIn();
+            },
+            error: function () {
+              setTimeout(function () {
+                $('#prediction-text').text('Error in prediction. Try again!');
+              }, 300);
+              $('#go-back').fadeIn();
+            },
+          });
+        });
+
+        $('#go-back').click(function () {
+          $('input, select').val(''); // Reset input fields
+          $('#year').val(currentYear);
+          $('.flip-container').removeClass('flipped'); // Remove flip effect
+          $('#prediction-text').text(''); // Clear prediction result
+          $('#submit').fadeIn(); // Show Predict button again
+          $('#go-back').fadeOut(); // Hide "Go Back"
+        });
+      });
+    </script>
+  </body>
+</html>
